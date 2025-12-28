@@ -1,0 +1,27 @@
+{
+  "id": "blood_bottles",
+  "title": "Blood bottles taken",
+  "section": "Blood bottles taken",
+  "fields": [
+    {
+      "name": "blood_bottles",
+      "label": "Blood bottles taken",
+      "type": "select",
+      "multiple": true,
+      "required": false,
+      "options": [
+        "EDTA (purple)",
+        "EDTA - blood bank (pink)",
+        "SST (yellow)",
+        "RST (orange)",
+        "Citrate (blue)",
+        "Fluoride/oxalate (grey)",
+        "Silica (red)",
+        "Sodium heparin (dark green)",
+        "Lithium heparin (light green)",
+        "Blood gas",
+        "Blood cultures"
+      ]
+    }
+  ]
+}

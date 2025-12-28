@@ -237,6 +237,12 @@
       "required": false
     },
     {
+      "type": "section",
+      "label": "Blood bottles taken",
+      "blocks": ["blood_bottles"],
+      "fields": []
+    },
+    {
       "name": "confirm_blood",
       "label": "Confirmation: Free aspiration of venous blood",
       "type": "checkbox",

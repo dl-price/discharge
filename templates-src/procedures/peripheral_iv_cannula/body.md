@@ -9,8 +9,7 @@ Procedure:
 {{/if}}{{#if local_anaesthetic}}- Local anaesthetic used
 {{/if}}- Cannula inserted using standard technique
 {{#if blood_return}}- Blood return obtained
-{{/if}}{{#if blood_bottles}}Blood bottles taken:
-{{blood_bottles}}{{/if}}
+{{/if}}{{blood_bottles}}
 {{#if flush_patent}}- Flushed and patent
 {{/if}}{{#if secured}}- Secured with dressing
 {{/if}}

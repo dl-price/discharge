@@ -63,6 +63,7 @@ Confirmation of placement:
 {{/if}}{{#if confirm_swelling}}- No swelling or pain on flushing
 {{/if}}{{#if confirm_ultrasound}}- Ultrasound confirmation of intravascular position
 {{/if}}
+{{blood_bottles}}
 Complications:
 {{#if comp_none}}- None
 {{/if}}{{#if comp_arterial}}- Arterial puncture
