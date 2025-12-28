@@ -937,6 +937,7 @@ const AppContent = ({ onToggleColorMode, themePreference }) => {
   const [fieldBlocksReady, setFieldBlocksReady] = useState(false);
   const [disclaimerText, setDisclaimerText] = useState("");
   const [reviewFilter, setReviewFilter] = useState("beta");
+  const [copyGuardOpen, setCopyGuardOpen] = useState(false);
   const fileInputRef = useRef(null);
 
   const drawerWidth = isDesktop ? (sidebarCollapsed ? DRAWER_COLLAPSED : DRAWER_WIDTH) : DRAWER_WIDTH;
@@ -1192,6 +1193,7 @@ const loadPersistedValues = (template, mode) => {
       setFieldValues({ ...baseValues, ...(persistedValues || {}) });
       setFieldErrors({});
       setValidationAttempted(false);
+      setCopyGuardOpen(false);
       setCopyStatus("");
       setPreviewTab("patient");
       setExpandAbbreviations(false);
@@ -1598,18 +1600,7 @@ const loadPersistedValues = (template, mode) => {
     return isValid;
   };
 
-  const handleCopy = async () => {
-    if (!selectedTemplate) {
-      return;
-    }
-    if (!validateAllFields()) {
-      const message = "Please complete required fields before copying.";
-      setCopyStatus(message);
-      setToastMessage(message);
-      setToastSeverity("error");
-      setToastOpen(true);
-      return;
-    }
+  const copyPreviewToClipboard = async () => {
     const hasFormattedPreview =
       templateMode === "letters" && previewTab === "patient" && previewMarkdownRef.current;
     const htmlContent = hasFormattedPreview
@@ -1647,6 +1638,27 @@ const loadPersistedValues = (template, mode) => {
         setToastOpen(true);
       }
     }
+  };
+
+  const handleCopy = async ({ bypassValidation = false } = {}) => {
+    if (!selectedTemplate) {
+      return;
+    }
+    if (!bypassValidation && !validateAllFields()) {
+      const message = "Please complete required fields before copying.";
+      setCopyStatus(message);
+      setToastMessage(message);
+      setToastSeverity("error");
+      setToastOpen(true);
+      setCopyGuardOpen(true);
+      return;
+    }
+    await copyPreviewToClipboard();
+  };
+
+  const handleOverrideCopy = async () => {
+    setCopyGuardOpen(false);
+    await handleCopy({ bypassValidation: true });
   };
 
   const handleExport = () => {
@@ -1714,6 +1726,7 @@ const loadPersistedValues = (template, mode) => {
     setFieldValues(initializeFieldValues(selectedTemplate));
     setFieldErrors({});
     setValidationAttempted(false);
+    setCopyGuardOpen(false);
     setCopyStatus("");
     const mode = selectedTemplateModeRef.current || templateMode;
     const key = getTemplateStorageKey(mode, selectedTemplate.id);
@@ -3023,6 +3036,30 @@ const loadPersistedValues = (template, mode) => {
             }}
           >
             Done
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog
+        open={copyGuardOpen}
+        onClose={() => setCopyGuardOpen(false)}
+        fullWidth
+        maxWidth="xs"
+      >
+        <DialogTitle>Missing required details</DialogTitle>
+        <DialogContent dividers>
+          <Typography variant="body1" sx={{ mb: 1.5 }}>
+            Some required fields are still empty. Completing them helps avoid missing
+            information in the copied note.
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            You can return to finish the fields or override to copy anyway.
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setCopyGuardOpen(false)}>Go back</Button>
+          <Button variant="contained" color="warning" onClick={handleOverrideCopy}>
+            Copy anyway
           </Button>
         </DialogActions>
       </Dialog>
